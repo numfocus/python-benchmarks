@@ -299,7 +299,7 @@ def build_report(bench_data, report_filename=REPORT_FILENAME,
     for group in bench_data['benchmark_results']:
         plot_group(group, zoom_scale=5, log_scale=False)
         plot_group(group, zoom_scale=None, log_scale=True)
-    with open(MAIN_REPORT_TEMPLATE_FILENAME, 'rb') as f:
+    with open(MAIN_REPORT_TEMPLATE_FILENAME, 'r') as f:
         rendered = Template(f.read()).render(
             bench_results=bench_data['benchmark_results'],
             bech_env=bench_data['benchmark_environment'],
@@ -315,7 +315,7 @@ def build_report(bench_data, report_filename=REPORT_FILENAME,
         )
     report_filename = 'report/index.html'
     log.info("Writing report to: %s", report_filename)
-    with open(report_filename, 'wb') as f:
+    with open(report_filename, 'w') as f:
         f.write(rendered)
 
 
@@ -355,7 +355,7 @@ if __name__ == "__main__":
             ('benchmark_environment', bench_environment),
         ])
         log.info("Writing bench data to: %s", bench_data_filename)
-        with open(bench_data_filename, 'wb') as f:
+        with open(bench_data_filename, 'w') as f:
             json.dump(bench_data, f, indent=2)
     report_filename = os.path.abspath('report/index.html')
     build_report(bench_data, data_filename=bench_data_filename,

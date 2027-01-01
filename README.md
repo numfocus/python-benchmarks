@@ -125,3 +125,19 @@ TODO
 ### Non CPython dependencies
 
 You can also install PyPy from http://pypy.org
+
+Linear classifier SGD
+---------------------
+
+    python -m unittest test_sgd
+    python run_benchmarks.py --folders sgd_dense sgd_sparse --ignore-data
+
+Both Python implementations start from zero and make three passes over
+seeded examples in fixed order. For labels +1 and -1, update weights by
+adding 0.01 * y * x when y * dot(w, x) < 1 (unregularized hinge loss).
+Data generation is outside the timed function.
+
+The dense workload uses 2,000 rows of 100 Gaussian features. The sparse
+workload uses 2,000 synthetic documents of 100 tokens from a vocabulary
+of 10,000. SciPy CSR stores the word counts. Compare implementations
+within each group because the two datasets differ.
